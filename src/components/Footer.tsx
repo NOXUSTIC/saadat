@@ -14,7 +14,7 @@ const Footer = () => {
               <span className="text-white">S. Rahman</span>
             </a>
             <p className="mt-2 text-muted-foreground">
-              Building the web, one line of code at a time
+              From schematic to firmware to chassis
             </p>
           </div>
           
@@ -23,8 +23,9 @@ const Footer = () => {
             <div className="flex flex-col space-y-2">
               <a href="#home" className="text-muted-foreground hover:text-white transition-colors">Home</a>
               <a href="#about" className="text-muted-foreground hover:text-white transition-colors">About</a>
-              <a href="#skills" className="text-muted-foreground hover:text-white transition-colors">Skills</a>
               <a href="#projects" className="text-muted-foreground hover:text-white transition-colors">Projects</a>
+              <a href="#skills" className="text-muted-foreground hover:text-white transition-colors">Skills</a>
+              <a href="#experience" className="text-muted-foreground hover:text-white transition-colors">Experience</a>
               <a href="#contact" className="text-muted-foreground hover:text-white transition-colors">Contact</a>
             </div>
           </div>
@@ -43,7 +44,7 @@ const Footer = () => {
                 </svg>
               </a>
               <a 
-                href="https://bd.linkedin.com/in/saadat-s-rahman-7634a1277" 
+                href="https://www.linkedin.com/in/saadat-s-rahman-7634a1277" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-white transition-colors transform hover:scale-110"
@@ -53,7 +54,7 @@ const Footer = () => {
                 </svg>
               </a>
               <a 
-                href="mailto:saadat20022002@gmail.com"
+                href="mailto:saadatsrahman@gmail.com"
                 className="text-muted-foreground hover:text-white transition-colors transform hover:scale-110"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

@@ -1,33 +1,13 @@
 import React from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Box, Zap } from "lucide-react";
+import { Box } from "lucide-react";
 import { Link } from "react-router-dom";
+import { models, type Model } from "@/data/portfolio";
 
 const ModelGallery = () => {
-  const models = [
-    {
-      id: "line-follower",
-      title: "Line Follower Robot",
-      description: "Autonomous line following robot with sensors and precise motor control systems.",
-      category: "product",
-      imageUrl: "/lovable-uploads/a4a443e8-da30-400a-b3fe-770d636d2f42.png",
-      icon: <Box className="w-10 h-10 text-[#30A5FF]" />
-    },
-    {
-      id: "nano-battlebot",
-      title: "Nano Battlebot",
-      description: "Compact fighting robot designed for competitive robotics with advanced combat mechanisms.",
-      category: "product",
-      imageUrl: "/lovable-uploads/e967c162-b356-4e25-8ad9-ec31049c431a.png",
-      icon: <Zap className="w-10 h-10 text-[#30A5FF]" />
-    }
-  ];
-
   return (
     <div className="min-h-screen">
       <Header />
@@ -35,39 +15,14 @@ const ModelGallery = () => {
         <div className="max-w-3xl mx-auto mb-12 text-center">
           <h1 className="text-4xl font-bold mb-4">3D Model Gallery</h1>
           <p className="text-lg text-foreground/80">
-            Explore my 3D models of robots created using industry-standard tools.
+            Robots I have modelled in CadQuery, Fusion 360 and SolidWorks. Open one to rotate and zoom it in your browser.
           </p>
         </div>
 
-        <Tabs defaultValue="all" className="w-full mb-12">
-          <div className="flex justify-center mb-8">
-            <TabsList>
-              <TabsTrigger value="all">All Models</TabsTrigger>
-              <TabsTrigger value="product">Product</TabsTrigger>
-            </TabsList>
-          </div>
-          
-          <TabsContent value="all" className="mt-0">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {models.map((model, index) => (
-                <ModelCard key={index} model={model} />
-              ))}
-            </div>
-          </TabsContent>
-          
-          <TabsContent value="product" className="mt-0">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {models.map((model, index) => (
-                <ModelCard key={index} model={model} />
-              ))}
-            </div>
-          </TabsContent>
-        </Tabs>
-
-        <div className="text-center mt-16">
-          <Button className="bg-[#053F5C] hover:bg-[#30A5FF]" asChild>
-            <a href="/#contact">Contact for Custom 3D Design</a>
-          </Button>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {models.map((model) => (
+            <ModelCard key={model.id} model={model} />
+          ))}
         </div>
       </div>
       <Footer />
@@ -75,44 +30,29 @@ const ModelGallery = () => {
   );
 };
 
-interface ModelCardProps {
-  model: {
-    id: string;
-    title: string;
-    description: string;
-    category: string;
-    imageUrl: string;
-    icon: React.ReactNode;
-  };
-}
-
-const ModelCard = ({ model }: ModelCardProps) => {
+const ModelCard = ({ model }: { model: Model }) => {
   return (
-    <Card className="overflow-hidden border-border hover:shadow-lg transition-all animate-fade-up">
-      <div className="h-48 bg-black/5 overflow-hidden flex items-center justify-center">
-        <img 
-          src={model.imageUrl} 
-          alt={model.title} 
-          className="w-full h-full object-cover"
+    <Card className="overflow-hidden border-border hover:border-[#30A5FF]/60 hover:shadow-lg transition-all animate-fade-up flex flex-col group">
+      <div className="h-52 bg-[#0b1118] overflow-hidden flex items-center justify-center">
+        <img
+          src={model.image}
+          alt={model.title}
+          loading="lazy"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
       </div>
-      <CardHeader>
+      <CardHeader className="pb-2">
         <div className="flex items-center gap-3">
-          {model.icon}
+          <Box className="w-6 h-6 text-[#30A5FF]" />
           <CardTitle>{model.title}</CardTitle>
         </div>
       </CardHeader>
-      <CardContent>
-        <p>{model.description}</p>
+      <CardContent className="flex-grow">
+        <p className="text-foreground/80">{model.description}</p>
       </CardContent>
-      <CardFooter className="flex justify-between">
-        <Badge variant="outline" className="bg-ocean/10 text-ocean-light">
-          {model.category}
-        </Badge>
-        <Button size="sm" className="bg-[#053F5C] hover:bg-[#30A5FF]" asChild>
-          <Link to={`/3d-models/${model.id}`}>
-            View Details
-          </Link>
+      <CardFooter>
+        <Button size="sm" className="bg-[#053F5C] hover:bg-[#30A5FF] text-white" asChild>
+          <Link to={`/3d-models/${model.id}`}>Open in 3D</Link>
         </Button>
       </CardFooter>
     </Card>

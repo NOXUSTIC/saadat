@@ -7,9 +7,12 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import ModelGallery from "./pages/ModelGallery";
-import ModelDetail from "./pages/ModelDetail";
 import PCBGallery from "./pages/PCBGallery";
 import PCBDetail from "./pages/PCBDetail";
+import { lazy, Suspense } from "react";
+
+// three.js is only needed on the 3D model pages, so load it on demand.
+const ModelDetail = lazy(() => import("./pages/ModelDetail"));
 
 const queryClient = new QueryClient();
 
@@ -22,7 +25,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/3d-models" element={<ModelGallery />} />
-          <Route path="/3d-models/:id" element={<ModelDetail />} />
+          <Route path="/3d-models/:id" element={<Suspense fallback={<div className="min-h-screen" />}><ModelDetail /></Suspense>} />
           <Route path="/pcb-designs" element={<PCBGallery />} />
           <Route path="/pcb-designs/:id" element={<PCBDetail />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

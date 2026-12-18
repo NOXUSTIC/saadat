@@ -81,8 +81,8 @@ const Contact = () => {
         <div className="space-y-6 animate-slide-in-left" style={{animationDelay: "0.2s"}}>
           <h3 className="text-2xl font-bold">Let's Connect</h3>
           <p className="text-lg">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-            Feel free to reach out using the contact form or through my social platforms.
+            Open to embedded, PCB and robotics roles, hardware collaborations and custom board design.
+            Reach out with the form or through any of the links below.
           </p>
           
           <div className="space-y-4 mt-8">
@@ -94,8 +94,8 @@ const Contact = () => {
               </div>
               <div>
                 <p className="text-sm text-foreground/60">Email</p>
-                <a href="mailto:saadat20022002@gmail.com" className="text-lg hover:text-ocean transition-colors">
-                  saadat20022002@gmail.com
+                <a href="mailto:saadatsrahman@gmail.com" className="text-lg hover:text-ocean transition-colors">
+                  saadatsrahman@gmail.com
                 </a>
               </div>
             </div>
@@ -109,7 +109,7 @@ const Contact = () => {
               <div>
                 <p className="text-sm text-foreground/60">LinkedIn</p>
                 <a 
-                  href="https://bd.linkedin.com/in/saadat-s-rahman-7634a1277" 
+                  href="https://www.linkedin.com/in/saadat-s-rahman-7634a1277" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="text-lg hover:text-ocean transition-colors"
@@ -190,9 +190,6 @@ const Contact = () => {
               />
             </div>
             
-            <div className="text-sm text-gray-500 mt-2">
-              Your message will be sent to saadat20022002@gmail.com
-            </div>
             
             <Button 
               type="submit" 

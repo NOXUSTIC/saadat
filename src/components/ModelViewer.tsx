@@ -1,16 +1,37 @@
 
-import React, { useRef, useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState, Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, useGLTF, Stage, PresentationControls } from "@react-three/drei";
+import { OrbitControls, useGLTF, PresentationControls } from "@react-three/drei";
+import { Box3, Mesh, MeshStandardMaterial, Vector3 } from "three";
+
+// Models come in different units (mm from CAD, metres from Blender), so fit each one to the same size.
+const FIT_SIZE = 34;
 
 const Model = ({ modelPath }: { modelPath: string }) => {
-  try {
-    const { scene } = useGLTF(modelPath);
-    return <primitive object={scene} scale={0.2} />;
-  } catch (error) {
-    console.error("Failed to load model:", error);
-    return null;
-  }
+  const { scene } = useGLTF(modelPath);
+  const { scale, offset } = useMemo(() => {
+    // CAD exports come out fully metallic, which renders almost black without an environment map.
+    scene.traverse((o) => {
+      if (!(o instanceof Mesh)) return;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of mats) {
+        if (m instanceof MeshStandardMaterial) {
+          m.metalness = Math.min(m.metalness, 0.2);
+          m.roughness = Math.max(m.roughness, 0.5);
+        }
+      }
+    });
+    const box = new Box3().setFromObject(scene);
+    const size = box.getSize(new Vector3());
+    const center = box.getCenter(new Vector3());
+    const s = FIT_SIZE / Math.max(size.x, size.y, size.z, 1e-6);
+    return { scale: s, offset: center.multiplyScalar(-s) };
+  }, [scene]);
+  return (
+    <group position={offset}>
+      <primitive object={scene} scale={scale} />
+    </group>
+  );
 };
 
 const FallbackModel = ({ title }: { title: string }) => {
@@ -63,28 +84,30 @@ const ModelViewer: React.FC<ModelViewerProps> = ({ modelPath, title = "3D Model"
         <color attach="background" args={["#f8fafc"]} />
         
         {/* Reduced lighting intensity */}
-        <ambientLight intensity={0.3} />
+        <ambientLight intensity={0.7} />
         <directionalLight 
           position={[10, 10, 5]} 
-          intensity={0.4}
+          intensity={1.0}
           castShadow
           shadow-mapSize-width={1024}
           shadow-mapSize-height={1024}
         />
         <directionalLight 
           position={[-10, -10, -5]} 
-          intensity={0.2}
+          intensity={0.4}
         />
         
         <PresentationControls
           global
           zoom={0.8}
-          rotation={[0, -Math.PI / 4, 0]}
+          rotation={[0.45, -Math.PI / 4, 0]}
           polar={[-Math.PI, Math.PI]}
           azimuth={[-Math.PI, Math.PI]}
         >
           {modelExists ? (
-            <Model modelPath={modelPath} />
+            <Suspense fallback={null}>
+              <Model modelPath={modelPath} />
+            </Suspense>
           ) : (
             <FallbackModel title={title} />
           )}

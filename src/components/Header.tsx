@@ -53,8 +53,9 @@ const Header = () => {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-6">
           <a href="/#about" className="text-foreground/80 hover:text-foreground transition-colors">About</a>
-          <a href="/#skills" className="text-foreground/80 hover:text-foreground transition-colors">Skills</a>
           <a href="/#projects" className="text-foreground/80 hover:text-foreground transition-colors">Projects</a>
+          <a href="/#skills" className="text-foreground/80 hover:text-foreground transition-colors">Skills</a>
+          <a href="/#experience" className="text-foreground/80 hover:text-foreground transition-colors">Experience</a>
           <Link to="/3d-models" className="text-foreground/80 hover:text-foreground transition-colors">3D Models</Link>
           <Link to="/pcb-designs" className="text-foreground/80 hover:text-foreground transition-colors">PCB Designs</Link>
           <a href="/#contact" className="text-foreground/80 hover:text-foreground transition-colors">Contact</a>
@@ -100,10 +101,12 @@ const Header = () => {
           <nav className="container px-4 py-4 flex flex-col gap-4">
             <a href="/#about" className="text-foreground/80 hover:text-foreground transition-colors py-2"
               onClick={() => setIsMobileMenuOpen(false)}>About</a>
-            <a href="/#skills" className="text-foreground/80 hover:text-foreground transition-colors py-2"
-              onClick={() => setIsMobileMenuOpen(false)}>Skills</a>
             <a href="/#projects" className="text-foreground/80 hover:text-foreground transition-colors py-2"
               onClick={() => setIsMobileMenuOpen(false)}>Projects</a>
+            <a href="/#skills" className="text-foreground/80 hover:text-foreground transition-colors py-2"
+              onClick={() => setIsMobileMenuOpen(false)}>Skills</a>
+            <a href="/#experience" className="text-foreground/80 hover:text-foreground transition-colors py-2"
+              onClick={() => setIsMobileMenuOpen(false)}>Experience</a>
             <Link to="/3d-models" className="text-foreground/80 hover:text-foreground transition-colors py-2"
               onClick={() => setIsMobileMenuOpen(false)}>3D Models</Link>
             <Link to="/pcb-designs" className="text-foreground/80 hover:text-foreground transition-colors py-2"
