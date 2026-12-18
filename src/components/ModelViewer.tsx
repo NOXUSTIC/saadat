@@ -7,9 +7,14 @@ import { Box3, Mesh, MeshStandardMaterial, Vector3 } from "three";
 // Models come in different units (mm from CAD, metres from Blender), so fit each one to the same size.
 const FIT_SIZE = 34;
 
-const Model = ({ modelPath }: { modelPath: string }) => {
+type Rot = [number, number, number];
+
+const Model = ({ modelPath, rotation, fit = FIT_SIZE }: { modelPath: string; rotation?: Rot; fit?: number }) => {
   const { scene } = useGLTF(modelPath);
   const { scale, offset } = useMemo(() => {
+    // Some CAD exports arrive lying on their back; turn them upright before measuring.
+    if (rotation) scene.rotation.set(...rotation);
+    scene.updateMatrixWorld(true);
     // CAD exports come out fully metallic, which renders almost black without an environment map.
     scene.traverse((o) => {
       if (!(o instanceof Mesh)) return;
@@ -24,9 +29,9 @@ const Model = ({ modelPath }: { modelPath: string }) => {
     const box = new Box3().setFromObject(scene);
     const size = box.getSize(new Vector3());
     const center = box.getCenter(new Vector3());
-    const s = FIT_SIZE / Math.max(size.x, size.y, size.z, 1e-6);
+    const s = fit / Math.max(size.x, size.y, size.z, 1e-6);
     return { scale: s, offset: center.multiplyScalar(-s) };
-  }, [scene]);
+  }, [scene, rotation, fit]);
   return (
     <group position={offset}>
       <primitive object={scene} scale={scale} />
@@ -47,10 +52,12 @@ const FallbackModel = ({ title }: { title: string }) => {
 
 interface ModelViewerProps {
   modelPath: string;
+  rotation?: Rot;
+  fit?: number;
   title?: string;
 }
 
-const ModelViewer: React.FC<ModelViewerProps> = ({ modelPath, title = "3D Model" }) => {
+const ModelViewer: React.FC<ModelViewerProps> = ({ modelPath, title = "3D Model", rotation, fit }) => {
   const [modelExists, setModelExists] = useState(true);
 
   useEffect(() => {
@@ -106,7 +113,7 @@ const ModelViewer: React.FC<ModelViewerProps> = ({ modelPath, title = "3D Model"
         >
           {modelExists ? (
             <Suspense fallback={null}>
-              <Model modelPath={modelPath} />
+              <Model modelPath={modelPath} rotation={rotation} fit={fit} />
             </Suspense>
           ) : (
             <FallbackModel title={title} />

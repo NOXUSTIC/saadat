@@ -108,6 +108,26 @@ export const featuredProjects: Project[] = [
     ],
   },
   {
+    id: "smart-glasses",
+    title: "VISION Smart Glasses",
+    kind: "Wearable camera + AI assistant",
+    year: "2026 – now",
+    image: "/images/smart-glasses.webp",
+    summary:
+      "Camera smart glasses built from chips, not modules: an ESP32-S3 on an 84 × 14 mm 6-layer board hidden in the temple of a clear browline frame.",
+    points: [
+      "OV5640 camera, I2S mic and speaker, IMU, microSD and a 250 mAh battery (about 47 min of recording)",
+      "Hold the button to ask: photo and voice go to an AI relay and the answer plays back through the speaker",
+      "Privacy LED is wired to the camera rail, so it cannot be turned off while the camera is powered",
+      "Frame in CadQuery, fitted against a real head scan; firmware tested on a virtual board built from the PCB netlist",
+    ],
+    tags: ["ESP32-S3", "6-Layer PCB", "Chip-level design", "CadQuery", "ngspice"],
+    links: [
+      { label: "PCB", url: "/pcb-designs/smart-glasses" },
+      { label: "3D model", url: "/3d-models/smart-glasses" },
+    ],
+  },
+  {
     id: "mochi",
     title: "Mochi",
     kind: "Wi-Fi desk robot + companion app",
@@ -427,6 +447,25 @@ export const pcbDesigns: PCB[] = [
     ],
   },
   {
+    id: "smart-glasses",
+    title: "VISION Smart Glasses Board",
+    category: "iot",
+    image: "/images/smart-glasses-pcb.webp",
+    gallery: ["/images/smart-glasses-pcb-top.webp", "/images/smart-glasses-explode.webp", "/images/smart-glasses-sim.webp"],
+    description: "84 × 14 mm 6-layer ESP32-S3 board that fits inside the temple of a pair of glasses.",
+    specs: [
+      { label: "SoC", value: "ESP32-S3R8 (QFN56) with 16 MB flash, chip-level, no modules" },
+      { label: "Stack-up", value: "6-layer, 0.8 mm, two GND planes" },
+      { label: "Camera", value: "OV5640 on FPC, own 2.8 V / 1.5 V rails" },
+      { label: "Audio", value: "ICS-43434 I2S mic, MAX98357A amp + speaker" },
+      { label: "Power", value: "250 mAh LiPo, MCP73831 charger, LC709203F fuel gauge, USB-C" },
+      { label: "Radio", value: "MHF4 connector to a flex antenna in the temple" },
+    ],
+    details:
+      "Every part sits on one long, thin board so the electronics vanish into the temple. Power-path, camera switch and battery-life behaviour were simulated in ngspice before layout, and the firmware runs on a virtual board generated from the routed netlist (12/12 checks, plus fault injection), with 169 pin assignments cross-checked against the PCB.",
+    links: [{ label: "3D model", url: "/3d-models/smart-glasses" }],
+  },
+  {
     id: "fan-timer-iot",
     title: "Smart Fan Timer, IoT Edition",
     category: "iot",
@@ -493,6 +532,10 @@ export type Model = {
   id: string;
   title: string;
   path: string;
+  /** Euler rotation (radians) to stand the model upright, if its export is not Y-up. */
+  rotation?: [number, number, number];
+  /** Size the model is scaled to in the viewer (default 34). */
+  fit?: number;
   image: string;
   description: string;
   details: string;
@@ -507,6 +550,17 @@ export const models: Model[] = [
     description: "Rod-frame RoboTracer with coreless drive pods and a suction fan, modelled in CadQuery.",
     details:
       "Parametric Python CAD: 8520 coreless motors through 9T→50T gears, sponge tyres, printed pods and clips on 3 mm carbon rods, and a bell-shaped suction fan between the motors. It uses the real PCB outlines and holes, and every part pair is checked for interference in code.",
+  },
+  {
+    id: "smart-glasses",
+    title: "VISION Smart Glasses",
+    path: "/models/smart-glasses.glb",
+    rotation: [Math.PI / 2, 0, 0],
+    fit: 24,
+    image: "/images/smart-glasses.webp",
+    description: "Clear browline frame with the camera, board, battery, speaker and antenna in place.",
+    details:
+      "Modelled in CadQuery around the real routed PCB and camera module. The camera hides behind a corner rivet, the board, microSD and antenna run along the right temple, and the battery and speaker sit in the left. The fit was checked against a 3D head scan, which set the nose-pad position and the temple splay.",
   },
   {
     id: "line-follower",

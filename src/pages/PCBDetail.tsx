@@ -60,10 +60,14 @@ const PCBDetail = () => {
                   <div className="flex flex-wrap gap-3">
                     {pcb.links.map((l) => (
                       <Button key={l.url} variant="outline" size="sm" asChild>
-                        <a href={l.url} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          {l.label}
-                        </a>
+                        {l.url.startsWith("/") ? (
+                          <Link to={l.url}>{l.label}</Link>
+                        ) : (
+                          <a href={l.url} target="_blank" rel="noopener noreferrer">
+                            <ExternalLink className="w-4 h-4 mr-2" />
+                            {l.label}
+                          </a>
+                        )}
                       </Button>
                     ))}
                   </div>

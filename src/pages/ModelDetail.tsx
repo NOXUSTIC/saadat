@@ -34,7 +34,7 @@ const ModelDetail = () => {
             <h1 className="text-4xl font-bold mb-6">{model.title}</h1>
             <p className="mb-8 text-foreground/80">Drag to rotate, scroll to zoom.</p>
 
-            <ModelViewer modelPath={model.path} title={model.title} />
+            <ModelViewer modelPath={model.path} title={model.title} rotation={model.rotation} fit={model.fit} />
 
             <div className="mt-8 bg-card p-6 rounded-lg border border-border">
               <h2 className="text-2xl font-semibold mb-4">About This Model</h2>
