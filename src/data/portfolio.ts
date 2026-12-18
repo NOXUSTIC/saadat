@@ -98,10 +98,10 @@ export const featuredProjects: Project[] = [
       "High-speed line-tracing robot: STM32H7 controller board, curved 16-sensor board, bare-metal firmware, CadQuery chassis and course simulation.",
     points: [
       "80 × 70 mm 4-layer controller on an STM32H7A3 (Cortex-M7) with two DRV8871 motor drivers, encoders, suction-fan driver and LSM6DSR IMU",
-      "Schematic and layout generated from Python with the KiCad API; ERC/DRC clean",
+      "Designed in KiCad with a 2S LiPo power path; ERC/DRC clean",
       "Bare-metal CMSIS firmware tested in software-in-the-loop against a rule-accurate course simulation",
     ],
-    tags: ["STM32H7", "KiCad + Python", "4-Layer PCB", "Embedded C", "CadQuery"],
+    tags: ["STM32H7", "KiCad", "4-Layer PCB", "Embedded C", "CadQuery"],
     links: [
       { label: "Code", url: "https://github.com/NOXUSTIC/RoboTracer" },
       { label: "3D model", url: "/3d-models/robotracer" },
@@ -387,7 +387,7 @@ export const pcbDesigns: PCB[] = [
       { label: "Extras", value: "LSM6DSR IMU on SPI, CH340C USB with auto-boot" },
     ],
     details:
-      "Schematic and layout are generated from Python scripts with the KiCad API, routed with Freerouting, then finished with scripted GND stitching. ERC, DRC and schematic parity are all clean, and a PCBWay order package (Gerbers, BOM with MPNs, CPL) is ready.",
+      "Designed in KiCad with GND stitching on the inner plane. ERC, DRC and schematic parity are all clean, and a PCBWay order package (Gerbers, BOM with MPNs, CPL) is ready.",
     links: [{ label: "GitHub", url: "https://github.com/NOXUSTIC/RoboTracer" }],
   },
   {
@@ -559,7 +559,7 @@ export const models: Model[] = [
     image: "/images/robotracer.webp",
     description: "Rod-frame RoboTracer with coreless drive pods and a suction fan, modelled in CadQuery.",
     details:
-      "Parametric Python CAD: 8520 coreless motors through 9T→50T gears, sponge tyres, printed pods and clips on 3 mm carbon rods, and a bell-shaped suction fan between the motors. It uses the real PCB outlines and holes, and every part pair is checked for interference in code.",
+      "Modelled in CadQuery: 8520 coreless motors through 9T→50T gears, sponge tyres, printed pods and clips on 3 mm carbon rods, and a bell-shaped suction fan between the motors. It uses the real PCB outlines and mounting holes.",
   },
   {
     id: "smart-glasses",
