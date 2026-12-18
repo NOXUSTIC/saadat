@@ -6,6 +6,7 @@ import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { models } from "@/data/portfolio";
+import VideoBlock from "@/components/VideoBlock";
 
 const ModelDetail = () => {
   const { id } = useParams();
@@ -35,6 +36,12 @@ const ModelDetail = () => {
             <p className="mb-8 text-foreground/80">Drag to rotate, scroll to zoom.</p>
 
             <ModelViewer modelPath={model.path} title={model.title} rotation={model.rotation} fit={model.fit} />
+
+            {model.video && (
+              <div className="mt-8">
+                <VideoBlock video={model.video} />
+              </div>
+            )}
 
             <div className="mt-8 bg-card p-6 rounded-lg border border-border">
               <h2 className="text-2xl font-semibold mb-4">About This Model</h2>

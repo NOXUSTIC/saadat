@@ -356,6 +356,8 @@ export const workflow = [
   { step: "05", title: "Firmware & ship", text: "Bare-metal or Arduino firmware, fab packages for JLC / PCBWay, docs and open-source examples." },
 ];
 
+export type Video = { src: string; poster?: string; title: string; caption?: string };
+
 export type PCB = {
   id: string;
   title: string;
@@ -366,6 +368,7 @@ export type PCB = {
   specs: { label: string; value: string }[];
   details: string;
   links?: Link[];
+  video?: Video;
 };
 
 export const pcbDesigns: PCB[] = [
@@ -464,6 +467,12 @@ export const pcbDesigns: PCB[] = [
     details:
       "Every part sits on one long, thin board so the electronics vanish into the temple. Power-path, camera switch and battery-life behaviour were simulated in ngspice before layout, and the firmware runs on a virtual board generated from the routed netlist (12/12 checks, plus fault injection), with 169 pin assignments cross-checked against the PCB.",
     links: [{ label: "3D model", url: "/3d-models/smart-glasses" }],
+    video: {
+      src: "/videos/vision-reveal.mp4",
+      poster: "/images/vision-reveal-poster.webp",
+      title: "Reveal video",
+      caption: "27-second reveal rendered straight from the CAD model, with an original score.",
+    },
   },
   {
     id: "fan-timer-iot",
@@ -539,6 +548,7 @@ export type Model = {
   image: string;
   description: string;
   details: string;
+  video?: Video;
 };
 
 export const models: Model[] = [
@@ -561,6 +571,12 @@ export const models: Model[] = [
     description: "Clear browline frame with the camera, board, battery, speaker and antenna in place.",
     details:
       "Modelled in CadQuery around the real routed PCB and camera module. The camera hides behind a corner rivet, the board, microSD and antenna run along the right temple, and the battery and speaker sit in the left. The fit was checked against a 3D head scan, which set the nose-pad position and the temple splay.",
+    video: {
+      src: "/videos/vision-reveal.mp4",
+      poster: "/images/vision-reveal-poster.webp",
+      title: "Reveal video",
+      caption: "27-second reveal rendered straight from the CAD model, with an original score.",
+    },
   },
   {
     id: "line-follower",

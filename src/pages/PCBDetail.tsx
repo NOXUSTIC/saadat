@@ -5,6 +5,7 @@ import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { pcbDesigns } from "@/data/portfolio";
+import VideoBlock from "@/components/VideoBlock";
 
 const PCBDetail = () => {
   const { id } = useParams();
@@ -38,6 +39,12 @@ const PCBDetail = () => {
                 <img key={src} src={src} alt={pcb.title} className="w-full max-w-3xl mx-auto rounded-lg shadow-lg" />
               ))}
             </div>
+
+            {pcb.video && (
+              <div className="mb-8">
+                <VideoBlock video={pcb.video} />
+              </div>
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
               {pcb.specs.length > 0 && (
