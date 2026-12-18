@@ -349,11 +349,11 @@ export const skillCategories = [
 ];
 
 export const workflow = [
-  { step: "01", title: "Spec & architecture", text: "Requirements, part selection and power budget, checked against datasheets before anything is drawn." },
-  { step: "02", title: "Schematic → PCB", text: "KiCad, often generated from Python scripts, with automated ERC/DRC and parity checks." },
-  { step: "03", title: "Simulate first", text: "SPICE for analog and thermal behaviour; software-in-the-loop for firmware against a simulated robot." },
-  { step: "04", title: "Mechanics", text: "Parametric CAD in CadQuery or Fusion 360, interference checks, then printed on a Bambu P2S or laser-cut." },
-  { step: "05", title: "Firmware & ship", text: "Bare-metal or Arduino firmware, fab packages for JLC / PCBWay, docs and open-source examples." },
+  { step: "01", title: "Spec & architecture", text: "Requirements, part selection and a power budget, checked against datasheets." },
+  { step: "02", title: "Schematic → PCB", text: "Schematic and layout in KiCad, EasyEDA or Altium, with ERC/DRC checks before ordering." },
+  { step: "03", title: "Simulate", text: "SPICE for power and timing circuits; firmware tested against a simulated robot where possible." },
+  { step: "04", title: "Mechanics", text: "CAD in Fusion 360, SolidWorks or CadQuery, then 3D printed or laser-cut." },
+  { step: "05", title: "Build & ship", text: "Firmware, fab files for JLC / PCBWay, testing on the real hardware, and docs or example code." },
 ];
 
 export type Video = { src: string; poster?: string; title: string; caption?: string };

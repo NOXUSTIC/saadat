@@ -8,7 +8,7 @@ const paragraph1 =
   "I'm Saadat S. Rahman, Technical Lead at BOT Engineers in Dhaka. I take robotics hardware from a blank page to a product on the shelf: schematic capture, multi-layer PCB layout, firmware, mechanical design and system integration.";
 
 const paragraph2 =
-  "Most of my boards are now generated and checked by code. I script KiCad with Python, simulate circuits in SPICE before ordering, and test firmware in software-in-the-loop against a simulated robot before it ever touches hardware.";
+  "I like to check designs before they reach the fab: automated ERC/DRC on every board, SPICE simulation for power and timing circuits, and testing firmware against a simulated robot before I trust it on hardware.";
 
 const paragraph3 =
   "Right now I'm building a RoboTracer for the All Japan Micromouse Contest around an STM32H7, and growing BOT Engineers' line of sensor and drive modules for robot builders.";
@@ -17,17 +17,17 @@ const cards = [
   {
     icon: <CircuitBoard className="w-6 h-6 mr-2 text-[#30A5FF]" />,
     title: "Hardware first",
-    text: "2- to 6-layer PCBs, power stages, motor drivers and sensor arrays, built to pass ERC/DRC and to be ordered from JLC or PCBWay without surprises.",
+    text: "Multi-layer PCBs, power stages, motor drivers and sensor arrays, checked with ERC/DRC and prepared for fabrication at JLC or PCBWay.",
   },
   {
     icon: <Cpu className="w-6 h-6 mr-2 text-[#30A5FF]" />,
-    title: "Firmware that's tested",
-    text: "STM32, ESP32 and AVR firmware, from bare-metal CMSIS to Arduino libraries other builders use, verified in simulation before it runs on the robot.",
+    title: "Embedded firmware",
+    text: "Firmware for STM32, ESP32 and AVR, from low-level drivers to Arduino libraries other builders use, tested in simulation where I can.",
   },
   {
     icon: <Cog className="w-6 h-6 mr-2 text-[#30A5FF]" />,
-    title: "Mechanics in code",
-    text: "Parametric CadQuery and Fusion 360 models with interference checks, 3D printed on a Bambu P2S or laser-cut.",
+    title: "Mechanical design",
+    text: "Enclosures, chassis and gear trains in Fusion 360, SolidWorks and CadQuery, 3D printed or laser-cut.",
   },
   {
     icon: <Rocket className="w-6 h-6 mr-2 text-[#30A5FF]" />,
